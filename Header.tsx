@@ -1,0 +1,3 @@
+import Link from 'next/link';
+const links=[['종합 상황실','/dashboard'],['조직 관리','/organization'],['인사 행정','/personnel'],['업무 보고','/reports'],['문서 관리','/documents'],['공지사항','/notices']];
+export default function Header({name='사용자'}:{name?:string}) { return <><div className="topline"/><header className="site-header"><div className="header-inner"><Link href="/dashboard" className="brand"><div className="emblem">중정</div><div><div className="brand-title">중앙정보부</div><div className="brand-sub">CENTRAL INTELLIGENCE AGENCY</div></div></Link><div className="header-right">통합 행정 시스템<br/><strong>{name}</strong> 님 접속 중</div></div></header><nav className="nav"><div className="nav-inner">{links.map(([label,href])=><Link href={href} key={href}>{label}</Link>)}</div></nav></>; }
